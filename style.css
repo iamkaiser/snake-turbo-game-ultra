@@ -1,0 +1,207 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    overflow-x: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.game-container {
+    text-align: center;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(15px);
+    border-radius: 24px;
+    padding: 30px;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+    max-width: 95vw;
+    width: 100%;
+}
+
+h1 {
+    font-size: clamp(1.8em, 5vw, 2.8em);
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+.score-board {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 20px;
+    font-size: 1.1em;
+    font-weight: 700;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.score-board span:nth-child(3) {
+    color: #FFD700;
+    text-shadow: 0 0 12px #FFD700;
+}
+
+#gameCanvas {
+    border: 4px solid rgba(255, 255, 255, 0.9);
+    border-radius: 16px;
+    background: #000;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+    display: block;
+    margin: 0 auto 24px;
+    max-width: 90vw;
+    max-height: 50vh;
+    touch-action: none;
+}
+
+.controls {
+    margin-bottom: 24px;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+button {
+    background: linear-gradient(145deg, #4CAF50, #45a049);
+    color: white;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 28px;
+    font-size: 1em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 6px 20px rgba(76, 175, 80, 0.4);
+    min-height: 48px;
+}
+
+button:active {
+    transform: translateY(-1px) scale(0.98);
+    box-shadow: 0 4px 15px rgba(76, 175, 80, 0.6);
+}
+
+#pauseBtn {
+    background: linear-gradient(145deg, #ff9800, #f57c00);
+    box-shadow: 0 6px 20px rgba(255, 152, 0, 0.4);
+}
+
+#soundBtn {
+    background: linear-gradient(145deg, #2196F3, #1976D2);
+    box-shadow: 0 6px 20px rgba(33, 150, 243, 0.4);
+    font-size: 0.95em;
+    padding: 14px 20px;
+}
+
+#soundBtn.active {
+    background: linear-gradient(145deg, #f44336, #d32f2f);
+    box-shadow: 0 6px 20px rgba(244, 67, 54, 0.4);
+}
+
+.touch-controls {
+    display: none;
+    margin: 20px auto;
+    max-width: 220px;
+    gap: 12px;
+}
+
+.touch-controls.show {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.touch-row {
+    display: flex;
+    gap: 12px;
+}
+
+.touch-btn {
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    font-size: 1.6em;
+    font-weight: 700;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(8px);
+    border: 3px solid rgba(255, 255, 255, 0.6);
+    color: white;
+    transition: all 0.2s ease;
+    flex: none;
+}
+
+.touch-btn:active {
+    background: rgba(255, 255, 255, 0.5);
+    transform: scale(0.92);
+    border-color: rgba(255, 255, 255, 1);
+}
+
+.instructions {
+    font-size: 0.95em;
+    opacity: 0.95;
+    max-width: 320px;
+    margin: 0 auto;
+    padding: 12px;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 12px;
+}
+
+/* Responsive optimisé */
+@media (max-width: 768px) {
+    .game-container {
+        padding: 24px 20px;
+        margin: 12px;
+        border-radius: 20px;
+    }
+    
+    .touch-controls {
+        display: flex !important;
+    }
+    
+    .score-board {
+        flex-direction: column;
+        gap: 8px;
+        font-size: 1em;
+    }
+    
+    .controls {
+        gap: 8px;
+    }
+    
+    button {
+        padding: 12px 20px;
+        font-size: 0.95em;
+        min-height: 44px;
+    }
+}
+
+@media (max-width: 480px) {
+    .touch-btn {
+        width: 56px;
+        height: 56px;
+        font-size: 1.3em;
+    }
+    
+    #gameCanvas {
+        max-width: 85vw;
+    }
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+    .game-container {
+        padding: 16px;
+    }
+    
+    .game-info {
+        transform: scale(0.9);
+    }
+}

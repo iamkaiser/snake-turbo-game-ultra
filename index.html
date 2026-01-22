@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>🐍 Snake Turbo - Mobile & Desktop</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <div class="game-info">
+            <h1>🐍 Snake Turbo</h1>
+            <div class="score-board">
+                <span>Score: <span id="score">0</span></span>
+                <span>Meilleur: <span id="highScore">0</span></span>
+                <span>Vitesse: <span id="speedLevel">1</span></span>
+            </div>
+            <div class="controls">
+                <button id="startBtn">🎮 Démarrer</button>
+                <button id="pauseBtn">⏸️ Pause</button>
+                <button id="soundBtn">🔊 Son</button>
+            </div>
+        </div>
+        
+        <canvas id="gameCanvas" width="400" height="400" tabindex="0"></canvas>
+        
+        <!-- Contrôles tactiles optimisés -->
+        <div class="touch-controls" id="touchControls">
+            <button class="touch-btn up" data-dir="up">↑</button>
+            <div class="touch-row">
+                <button class="touch-btn left" data-dir="left">←</button>
+                <button class="touch-btn center" data-dir="center">●</button>
+                <button class="touch-btn right" data-dir="right">→</button>
+            </div>
+            <button class="touch-btn down" data-dir="down">↓</button>
+        </div>
+        
+        <div class="instructions">
+            <p>⚡ Vitesse augmente à chaque nourriture ! Flèches / Swipe / Tactile</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
